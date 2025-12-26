@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: pet
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            provider: keycloak
+            client-id: pet-client
+            client-secret: lo8ihCIArreKm3kC9wTZscdXrIGSSQ74
+            client-name: pet-client
+            authorization-grant-type: authorization_code
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          keycloak:
+            issuer-uri: http://keycloak:8080/realms/pet
+            user-name-attribute: pet_username
+      resourceserver:
+        jwt:
+#          issuer-uri: http://keycloak:8080/realms/pet
+          jwk-set-uri: http://keycloak:8080/realms/pet/protocol/openid-connect/certs
+  mongodb:
+    uri: mongodb://admin:password@mongo:27017/pet_db?authSource=admin
+    host: ${MONGODB_HOST:localhost}
+    port: ${MONGODB_PORT:27017}
+    username: ${MONGODB_USERNAME:admin}
+    password: ${MONGODB_PASSWORD:password}
+    database: pet_db
+    authentication-database: admin
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
